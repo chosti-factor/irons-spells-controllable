@@ -92,7 +92,7 @@ final class ClientCompat {
             reg.register(WHEEL);
             reg.register(NEXT_SPELL);
             reg.register(PREV_SPELL);
-            LOG.info("Registered Iron's Spells controller bindings");
+            if (Settings.light()) LOG.info("Registered controller bindings: Cast Spell, Spell Wheel, Next Spell, Previous Spell (debug level {})", Settings.debugLevel);
         } catch (Throwable t) {
             keysOk = false;
             LOG.warn("Could not register Controllable bindings for Iron's Spells", t);
@@ -179,10 +179,10 @@ final class ClientCompat {
         wheelKeyWas = keyDown;
         if (pressedNow) wheelKeyHeldTicks = 0;
         if (!keyDown || wheelActive()) {
-            if (pressedNow) LOG.info("Spell wheel key pressed (wheel already open)");
+            if (pressedNow && Settings.full()) LOG.info("Spell wheel key pressed (wheel already open)");
             return;
         }
-        if (event_isStart && ++wheelKeyHeldTicks == 3) {
+        if (event_isStart && ++wheelKeyHeldTicks == 3 && Settings.light()) {
             LOG.warn("Spell wheel key has been held for 3 ticks but the wheel is not open (spells equipped? menu open: {}, mouse grabbed: {})",
                     Mc.screenOpen(), Mc.mouseGrabbed());
         }
@@ -194,7 +194,7 @@ final class ClientCompat {
             input.resetLastUse();
             input.resetLastUse();
         }
-        if (pressedNow) {
+        if (pressedNow && Settings.full()) {
             LOG.info("Spell wheel key pressed (controller in use: {}, cleared: {})",
                     inUse, inUse && !input.isControllerInUse());
         }
@@ -212,7 +212,7 @@ final class ClientCompat {
             boolean changed = false;
             for (ButtonBinding b : new ButtonBinding[]{CAST, WHEEL, NEXT_SPELL, PREV_SPELL}) {
                 if (b.getButton() != -1 && b.isDefault() && b.isConflictingContext()) {
-                    LOG.info("Unbinding default '{}' because that button is already used by another binding", b.getDescription());
+                    if (Settings.light()) LOG.info("Unbinding default '{}' because that button is already used by another binding", b.getDescription());
                     b.setButton(-1);
                     changed = true;
                 }
@@ -255,10 +255,10 @@ final class ClientCompat {
         boolean active = wheelActive();
         if (!active) {
             if (wheelWasActive) {
-                if (wheelOpenTicks <= 1) {
+                if (wheelOpenTicks <= 1 && Settings.light()) {
                     LOG.warn("Spell wheel closed right after opening (mouse grabbed: {}, menu open: {})",
                             Mc.mouseGrabbed(), Mc.screenOpen());
-                } else {
+                } else if (Settings.full()) {
                     LOG.info("Spell wheel closed");
                 }
                 restoreCursor();
@@ -268,7 +268,7 @@ final class ClientCompat {
             stickLogged = false;
             return;
         }
-        if (!wheelWasActive) LOG.info("Spell wheel opened");
+        if (!wheelWasActive && Settings.full()) LOG.info("Spell wheel opened");
         wheelWasActive = true;
         wheelOpenTicks++;
 
@@ -283,7 +283,7 @@ final class ClientCompat {
         // before letting go of the wheel button still picks that spell.
         if (mag < STICK_THRESHOLD) return;
 
-        if (!stickLogged) {
+        if (!stickLogged && Settings.full()) {
             stickLogged = true;
             LOG.info("Right stick aiming the spell wheel (x={}, y={})", x, y);
         }

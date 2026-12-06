@@ -4,8 +4,8 @@ license="MIT"
 
 [[mods]]
 modId="ironscontrollable"
-version="1.0.3"
-displayName="Iron's Spells x Controllable"
+version="1.0.4"
+displayName="Iron's & Controllable Compatibility Layer"
 authors="chosti"
 description='''Controller support for Iron's Spells 'n Spellbooks through Controllable: cast, spell wheel with right-stick selection, and next/previous spell buttons. Client-side only.'''
 displayTest="IGNORE_ALL_VERSION"

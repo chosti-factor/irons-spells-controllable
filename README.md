@@ -1,4 +1,4 @@
-# Iron's Spells x Controllable
+# Iron's & Controllable Compatibility Layer
 
 Controller support for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) through [Controllable](https://www.curseforge.com/minecraft/mc-mods/controllable). Client-side only.
 
@@ -13,6 +13,20 @@ Built for Minecraft 1.20.1, Forge 47.4.x, Iron's Spells 3.16.1 and Controllable 
 All buttons can be changed in Controllable's binding settings under "Iron's Spells".
 
 Controllable disables every binding on a button when two bindings share it. If one of this mod's buttons is still on its default and that button is already in use, the mod unbinds its own button so your existing setup keeps working.
+
+## Settings
+
+`config/ironscontrollable.ini` is created on first launch. Changes take effect the next time Minecraft starts.
+
+```ini
+[Debug]
+; 0 = off: only warnings when something breaks (these are always logged)
+; 1 = light: startup summary and binding-conflict notes
+; 2 = full: every spell wheel press, open, close and right-stick aim
+level=0
+```
+
+On startup the mod announces itself in `latest.log` and on Forge's loading screen.
 
 ## How it works
 

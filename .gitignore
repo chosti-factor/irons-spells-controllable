@@ -4,3 +4,4 @@ out-stubs/
 build/
 # Other mods' jars are needed to build but must not be redistributed
 libs/
+gen/
