@@ -29,3 +29,7 @@ The mod is compiled with plain `javac` (JDK 17+) against small stand-in classes 
 2. Run `./build.sh`. The jar is written to `build/`.
 
 A compile error after updating the jars means one of the mods changed an API this mod uses.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
