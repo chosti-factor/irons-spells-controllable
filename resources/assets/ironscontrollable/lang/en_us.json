@@ -1,0 +1,7 @@
+{
+  "ironscontrollable.category": "Iron's Spells",
+  "ironscontrollable.binding.cast": "Cast Spell",
+  "ironscontrollable.binding.spell_wheel": "Spell Wheel (hold, aim with right stick)",
+  "ironscontrollable.binding.next_spell": "Next Spell",
+  "ironscontrollable.binding.prev_spell": "Previous Spell"
+}

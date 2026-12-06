@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="ironscontrollable"
+version="1.0.3"
+displayName="Iron's Spells x Controllable"
+authors="chosti"
+description='''Controller support for Iron's Spells 'n Spellbooks through Controllable: cast, spell wheel with right-stick selection, and next/previous spell buttons. Client-side only.'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.ironscontrollable]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.ironscontrollable]]
+modId="irons_spellbooks"
+mandatory=true
+versionRange="*"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.ironscontrollable]]
+modId="controllable"
+mandatory=true
+versionRange="*"
+ordering="AFTER"
+side="CLIENT"
